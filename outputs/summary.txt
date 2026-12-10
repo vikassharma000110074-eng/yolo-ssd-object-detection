@@ -1,0 +1,7 @@
+Device: cpu
+Images processed: 56
+YOLO mean inference: 46.95 ms | mean FPS: 22.03
+SSD mean inference: 408.57 ms | mean FPS: 2.46
+YOLO mean detections/image: 6.68
+SSD mean detections/image: 5.04
+Note: detections per image are not an accuracy metric; use ground-truth evaluation for AP/mAP.
