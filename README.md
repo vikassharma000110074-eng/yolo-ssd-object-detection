@@ -1,72 +1,268 @@
-# Comparative Study of Deep Learning Object Detection Models: YOLO vs SSD
+# YOLOv8n vs SSD300 VGG16 — Object Detection Benchmark
 
-**Submitted by:** Vikas Sharma (SRN: R25DG030) and Hari Kishan (SRN: R25DG035)  
-**Submitted to:** Prof. Prativa Mishra  
-**University:** REVA University
+A comparative study of two deep-learning object detection models using Python, PyTorch, Ultralytics YOLO and the COCO 2017 dataset.
 
-## 1. Project overview
-This project compares two pretrained, single-stage object detectors:
-- **YOLOv8n** (Ultralytics) — a compact YOLO-family detector.
-- **SSD300 with VGG16 backbone** (Torchvision) — Single Shot MultiBox Detector.
+**YOLOv8n | SSD300 VGG16 | Object Detection | Computer Vision | COCO Evaluation**
 
-The application runs both models on the same images, records inference time and detected objects, saves annotated images, and exports a CSV comparison. An optional COCO-format evaluation script computes mAP when ground-truth annotations are supplied.
+---
 
-> Important: inference confidence and speed from a few personal images are not substitutes for a controlled accuracy benchmark. Use the same hardware, image set, input conditions and evaluation protocol for a fair comparison.
+## Project Overview
 
-## 2. Requirements
-- Python 3.10 or 3.11 recommended
+This project implements and compares two single-stage object detection models:
+
+- **YOLOv8n** — a lightweight object detector from Ultralytics.
+- **SSD300 VGG16** — Single Shot MultiBox Detector with a VGG16 backbone, implemented using Torchvision.
+
+Both models are used to detect objects in images. The project provides a common inference pipeline, annotated prediction images, performance measurements and COCO-based accuracy evaluation.
+
+The comparison focuses on:
+
+- Object detection performance
+- Inference latency
+- Frames per second (FPS)
+- Average Precision (AP)
+- Visual comparison of predicted bounding boxes
+
+## Models Compared
+
+| Feature | YOLOv8n | SSD300 VGG16 |
+|---|---|---|
+| Architecture | YOLO | SSD |
+| Detector type | Single-stage | Single-stage |
+| Framework | Ultralytics | PyTorch Torchvision |
+| Pretrained dataset | COCO | COCO |
+| Main purpose | Efficient detection | Multi-scale detection |
+
+## Experimental Results
+
+The project contains two separate experiments. Their results should be interpreted independently because they use different evaluation settings.
+
+### 1. Inference Speed Comparison
+
+**Experiment:** 56 images, CPU, confidence threshold 0.25.
+
+| Metric | YOLOv8n | SSD300 VGG16 |
+|---|---:|---:|
+| Mean inference latency | 46.95 ms | 408.57 ms |
+| Mean per-image FPS | 22.03 | 2.46 |
+| Mean detections per image | 6.68 | 5.04 |
+
+**Key observation:** YOLOv8n recorded approximately 8.70 times lower mean inference latency than SSD300 VGG16 in this experiment.
+
+### 2. COCO 2017 Accuracy Evaluation
+
+**Experiment:** Complete COCO 2017 validation set — 5,000 images, CPU, confidence threshold 0.001.
+
+| Evaluation metric | YOLOv8n | SSD300 VGG16 |
+|---|---:|---:|
+| AP (IoU 0.50:0.95) | 36.3% | 25.1% |
+| AP50 | 52.5% | 41.5% |
+| AP75 | 38.7% | 26.2% |
+| AP Small | 17.5% | 5.5% |
+| AP Medium | 40.1% | 26.8% |
+| AP Large | 51.5% | 43.5% |
+| AR (maxDets=100) | 52.2% | 36.5% |
+
+**Key observation:** YOLOv8n achieved higher AP and AR across all the reported metrics in this evaluation.
+
+*Note: COCO AP is an object-detection evaluation metric, not ordinary classification accuracy. The speed and accuracy experiments use different image sets and confidence thresholds.*
+
+## Project Structure
+
+```text
+yolo_ssd_comparison_project/
+│
+├── src/
+│   ├── compare.py
+│   ├── evaluate_coco.py
+│   └── README_RESULTS.txt
+│
+├── sample_images/
+│   ├── test_01.jpg
+│   ├── test_02.jpg
+│   └── ...
+│
+├── outputs/
+│   ├── yolo/
+│   ├── ssd/
+│   ├── comparison.csv
+│   └── summary.txt
+│
+├── docs/
+│   ├── YOLO_SSD_Comparative_Study_Report.pdf
+│   └── YOLO_SSD_PPT.pptx
+│
+├── README.md
+├── REPORT.md
+├── requirements.txt
+└── .gitignore
+```
+
+The COCO dataset, downloaded model weights and large prediction JSON files are not included in this repository.
+
+## Technologies Used
+
+- Python 3.11
+- PyTorch
+- Torchvision
+- Ultralytics YOLO
+- OpenCV
+- NumPy
+- Pandas
+- pycocotools
+- Git and GitHub
+
+## Installation and Setup
+
+### Prerequisites
+
+- Python 3.10 or 3.11
+- Git
 - 8 GB RAM recommended
-- Internet connection on first run (downloads pretrained model weights)
-- CPU works; an NVIDIA GPU with compatible PyTorch CUDA is faster
+- Internet connection for downloading pretrained model weights
 
-## 3. Setup (Windows PowerShell)
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/vikassharma000110074-eng/yolo-ssd-object-detection.git
+```
+
+### 2. Open the project directory
+
+```bash
+cd yolo-ssd-object-detection
+```
+
+### 3. Create a virtual environment
+
+**Windows PowerShell:**
+
 ```powershell
-cd yolo_ssd_comparison_project
-py -3.11 -m venv .venv
-.venv\Scripts\Activate.ps1
+py -3.11 -m venv venv
+```
+
+### 4. Activate the environment
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+### 5. Install dependencies
+
+```bash
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-## 4. Run the comparison
-Place JPG/PNG images in `sample_images/`, then run:
-```powershell
+## Running the Object Detection Comparison
+
+Place your JPG or PNG images inside `sample_images/`.
+
+Run:
+
+```bash
 python src/compare.py --input sample_images --output outputs
 ```
-Or run one image:
-```powershell
-python src/compare.py --input path\to\image.jpg --output outputs
+
+The program executes both models and saves annotated images and comparison results.
+
+### Generated outputs
+
+- `outputs/yolo/` — YOLOv8n annotated predictions.
+- `outputs/ssd/` — SSD300 annotated predictions.
+- `outputs/comparison.csv` — per-image comparison metrics.
+- `outputs/summary.txt` — summary of inference performance.
+
+## Running COCO Evaluation
+
+To reproduce the full validation evaluation, download the COCO 2017 validation images and annotations from the [official COCO dataset website](https://cocodataset.org/).
+
+Organize the downloaded files as follows:
+
+```text
+coco/
+├── val2017/
+│   ├── 000000000139.jpg
+│   └── ...
+└── annotations/
+    └── instances_val2017.json
 ```
 
-The first run downloads the pretrained weights. Results:
-- `outputs/comparison.csv` — per-model timing and detections
-- `outputs/yolo/` — YOLO annotated images
-- `outputs/ssd/` — SSD annotated images
-- `outputs/summary.txt` — average inference time and FPS
+Install the optional evaluation dependency if required:
 
-## 5. Optional COCO evaluation
-For a proper mAP comparison, download COCO 2017 validation images and annotations from the official COCO dataset website. Keep the images in a folder and the annotation file at `annotations/instances_val2017.json`.
-```powershell
-python src/evaluate_coco.py --images path\to\val2017 --annotations path\to\instances_val2017.json --limit 500
+```bash
+pip install pycocotools
 ```
-The evaluator uses COCO ground-truth labels and reports COCO-style AP when the optional dependency is installed. A 500-image run is a subset experiment, not the official full validation score. Use the same image subset for both models.
 
-## 6. Models and fairness notes
-- YOLOv8n uses Ultralytics COCO-pretrained weights.
-- SSD300 VGG16 uses Torchvision COCO V1 weights.
-- The class vocabularies overlap through COCO's 80 object categories, but model output labels are mapped separately.
-- Timings include model inference only after warm-up; preprocessing/postprocessing is not included in the reported model inference time.
-- CPU/GPU, software versions, batch size and image resolution affect results. Record these in your final submission.
+Run the evaluation:
 
-## 7. Troubleshooting
-- **Slow first run:** pretrained weights are being downloaded.
-- **Torch install issue:** install the PyTorch build matching your OS/CUDA from the official PyTorch installation selector, then install the remaining requirements.
-- **No images found:** ensure `sample_images/` contains `.jpg`, `.jpeg` or `.png` files.
-- **Out of memory:** use fewer images or run on CPU.
+```powershell
+python src/evaluate_coco.py --images coco/val2017 --annotations coco/annotations/instances_val2017.json --limit 5000 --device cpu --conf 0.001
+```
 
+The evaluation generates COCO-style AP and AR metrics. The dataset is not included in this GitHub repository and must be downloaded separately.
 
-## Submission readiness
+## Visual Results
 
-The project code is prepared, but actual experimental measurements have not yet been generated. Run the project and insert your real results into the report before submission. Accuracy or FPS values must not be invented.
+The repository contains annotated prediction images from both models.
 
-Recommendation: Run the project on at least 20–50 images, generate the comparison CSV, and include the actual results and screenshots in the final submission. This will make the project stronger during faculty evaluation.
+Compare the corresponding files in:
+
+- `outputs/yolo/`
+- `outputs/ssd/`
+
+These examples allow visual inspection of predicted object classes, bounding boxes and confidence scores.
+
+## Key Findings
+
+1. YOLOv8n recorded lower mean inference latency in the 56-image CPU experiment.
+2. YOLOv8n achieved higher COCO AP and AR in the complete 5,000-image validation evaluation.
+3. Both models are single-stage object detectors but use different prediction architectures.
+4. Object detection performance should be evaluated using ground-truth annotations rather than detection counts alone.
+
+## Limitations
+
+- Inference speed depends on hardware, image resolution and software configuration.
+- The speed experiment and COCO accuracy experiment use different evaluation settings.
+- Pretrained models may not perform equally well on domain-specific objects.
+- Results apply to the tested model variants and configurations, not every YOLO or SSD model.
+
+## Future Improvements
+
+- Compare additional YOLO model sizes.
+- Evaluate on domain-specific datasets.
+- Add video and webcam object detection.
+- Implement object tracking.
+- Explore model quantization and ONNX deployment.
+- Build an interactive dashboard for comparing model performance.
+
+## Project Documentation
+
+The `docs/` directory contains the academic project deliverables:
+
+- **[Project Report (PDF)](docs/YOLO_SSD_Comparative_Study_Report.pdf)**
+- **[Project Presentation (PowerPoint)](docs/YOLO_SSD_PPT.pptx)**
+
+## Authors
+
+**Vikas Sharma** — MSc Data Science  
+**Hari Kishan** — MSc Data Science  
+**REVA University**
+
+**Project Supervisor:** Prof. Prativa Mishra  
+**Academic Year:** 2026–2027
+
+---
+
+## References
+
+1. Redmon et al. (2016). *You Only Look Once: Unified, Real-Time Object Detection*. CVPR.
+2. Liu et al. (2016). *SSD: Single Shot MultiBox Detector*. ECCV.
+3. Lin et al. (2014). *Microsoft COCO: Common Objects in Context*. ECCV.
+4. [Ultralytics YOLO Documentation](https://docs.ultralytics.com/)
+5. [Torchvision SSD Documentation](https://pytorch.org/vision/stable/models/ssd.html)
+6. [COCO Dataset](https://cocodataset.org/)
+
+---
+
+**If you find this project useful, consider giving the repository a star!**
